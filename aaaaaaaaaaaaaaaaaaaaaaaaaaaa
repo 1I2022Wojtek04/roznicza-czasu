@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data</title>
+</head>
+<body>
+    <lable>
+        <h1>Wybierz pierwszą date</h1>
+            <br>
+        <input type="date" name="selday1" id="selday1">
+    </label>
+    <lable>
+        <h1>Wybierz drugą date</h1>
+            <br>
+        <input type="date" name="selday2" id="selday2">
+    </label>
+        <br><br><br><br><br><br>
+    <section></section>
+    <article></article>
+    <br>
+    <button id="klikaj">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</button>
+        <br><br><br><br><br><br>
+    <div id="wynik"></div>
+    <script>
+        const selday1inp = document.querySelector('#selday1');
+        const display = document.querySelector('section');
+        let btn = document.querySelector('button');
+
+        selday1inp.addEventListener('change', function() {
+            const selday1 = new Date(selday1inp.value);
+            display.innerHTML = selday1.toLocaleDateString
+            ('pl-PL', {
+                weekday:"long",
+                day:"2-digit",
+                month:"long",
+                year:"numeric",
+            });
+        const selday2inp = document.querySelector('#selday2');
+        const display2 = document.querySelector('article');
+
+        selday2inp.addEventListener('change', function() {
+            const selday2 = new Date(selday2inp.value);
+            display2.innerHTML = selday2.toLocaleDateString
+            ('pl-PL', {
+                weekday:"long",
+                day:"2-digit",
+                month:"long",
+                year:"numeric",
+            });
+            btn.addEventListener('click', function(event) {
+               event.preventDefault();
+               const selday1 = new Date(selday1inp.value);
+               const selday2 = new Date(selday2inp.value);
+                if (selday2.getTime() > selday1.getTime()){
+                    const data1 = selday2;
+                    const data2 = selday1;
+                    const milliseconds1 = data1.getTime();
+                    const milliseconds2 = data2.getTime();
+                    roznica = milliseconds1 - milliseconds2;
+                    document.getElementById("wynik").innerHTML = "Miedzy datami jest " + roznica / (1000*60*60*24) + " dni";
+                }
+                else if(selday2.getTime() < selday1.getTime()){
+                    const data1 = selday1;
+                    const data2 = selday2;
+                    const milliseconds1 = data1.getTime();
+                    const milliseconds2 = data2.getTime();
+                    roznica = milliseconds1 - milliseconds2;
+                    document.getElementById("wynik").innerHTML = "Miedzy datami jest " + roznica / (1000*60*60*24) + " dni";
+                }
+                else if(selday2.getTime() == selday1.getTime()){
+                    document.getElementById("wynik").innerHTML = "Daty są takie same"
+                }
+            });
+            });
+        });
+    </script>
+</body>
+</html>
